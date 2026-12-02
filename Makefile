@@ -261,5 +261,5 @@ load-status: ## The default load and what the generator of the running network r
 	@$(COMPOSE) --profile load ps --format '{{.Service}}: {{.Status}}' workload-driver | grep . || echo "workload-driver: does not run"
 	@$(COMPOSE) exec -T workload curl -fsS http://localhost:8000/api/v1/status; echo
 
-test-load: test-up ## Load test in a separate network copy, like the Jenkins job PouwZK-dev/load-test
+test-load: test-up ## Load test in a separate network copy, like the Jenkins job PouwZK-staging/load-test
 	GRAFANA_URL= ./scripts/load-test.sh $(TEST_PROJECT) $(SCENARIO)

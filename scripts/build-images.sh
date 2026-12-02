@@ -7,7 +7,7 @@
 #
 #   make images SRC=..          # ../pouw-node, ../pouw-indexer, ...
 #
-# or with other branches than main (Jenkins PouwZK-dev), the rest from main:
+# or with other branches than main, the rest from main:
 #
 #   make images REFS="pouw-indexer=feature/x pouw-node=fix/y"
 #

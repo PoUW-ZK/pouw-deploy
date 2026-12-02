@@ -47,4 +47,3 @@ unclassified:
 
 jobs:
   - file: /var/jenkins_casc/jobs/staging.groovy
-  - file: /var/jenkins_casc/jobs/dev.groovy

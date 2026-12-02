@@ -1,5 +1,5 @@
-// Test selection of Build with Parameters, shared by Jenkinsfile (PouwZK-staging)
-// and jenkins/dev.Jenkinsfile (PouwZK-dev): load 'jenkins/tests.groovy'.
+// Test selection of Build with Parameters of the Jenkinsfile (PouwZK-staging):
+// load 'jenkins/tests.groovy'.
 //
 // The parameters SMOKE, BACKUP, DEVNET, SERVICE_E2E pick the test groups,
 // SERVICES the e2e of some services and TESTS the pytest tests (a -k

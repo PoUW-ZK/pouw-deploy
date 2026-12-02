@@ -60,16 +60,15 @@ make load SCENARIO=transfers          # 20 tx/s stress test
 
 The workload reads through `light-node` and submits round-robin to
 `node-1` … `node-5`. The same scenarios are available in the
-Jenkins job **PouwZK-dev → load-test** (in a test copy of the network). Grafana observes a run; switching a scenario is done
+Jenkins job **PouwZK-staging → load-test** (in a test copy of the network). Grafana observes a run; switching a scenario is done
 through the `make` command, Jenkins, or `POST /api/v1/start`.
 
-On the server networks `workload-driver` keeps a default load running:
+On the server `workload-driver` keeps a default load running:
 `transfers-steady` again and again (`LOAD_SCENARIO` in `load.env`). It never
 runs in a test copy. `make load-start SCENARIO=transfers-spike` switches it at
 once, `make load-stop` turns it off, `make load-status` shows what runs.
 `make load` refuses to start while the default load is on, so the report of a
-load test is not mixed with it. In Jenkins: **PouwZK-staging → load** and
-**PouwZK-dev → load** (`off` = no load).
+load test is not mixed with it. In Jenkins: **PouwZK-staging → load** (`off` = no load).
 
 Logins: Grafana `admin` / `.secrets/grafana_admin_password`, Hasura admin
 secret `.secrets/hasura_admin_secret` (queries without it get the read-only
@@ -450,7 +449,7 @@ make load           Load test on the running network (staging); watch it in Graf
 make load-start     Switch the default load of the running network to SCENARIO=<name> (repeats)
 make load-stop      Turn the default load of the running network off (until load-start)
 make load-status    The default load and what the generator of the running network runs now
-make test-load      Load test in a separate network copy, like the Jenkins job PouwZK-dev/load-test
+make test-load      Load test in a separate network copy, like the Jenkins job PouwZK-staging/load-test
 ```
 
 ## Staging
@@ -475,31 +474,19 @@ Every service answers `GET /manage/info` with the commit, branch and build
 time of its image; after a deploy `scripts/remote.sh` compares them with the
 deployed versions and rolls back on a mismatch.
 
-## Developing through Jenkins
+## Jenkins
 
-Try a branch in the whole network before its PR is merged, without running
-the network on your laptop:
-
-1. Push the branch to **PoUW-ZK** (not your fork: Jenkins does not build forks,
-   and `docker.yml` publishes `:sha-xxxxxxx` and `:branch-<name>` only there).
-2. Jenkins → **PouwZK-dev** → the job of the repository (`pouw-indexer`, ...)
-   → Build with Parameters: `BRANCH=feature/x`. Optionally only some tests
-   (`SMOKE`, `BACKUP`, `DEVNET`, `SERVICE_E2E`, `SERVICES`, `TESTS`). A change
-   across repositories: job **all**, a branch per repository.
-3. Jenkins builds that branch with `main` of the other repositories and tests
-   it in a test copy of the network. Nothing is deployed from a branch.
-4. Merge the PR. **PouwZK-staging** works as before: CI on push and PR, the
-   nightly build of `main` deploys to staging.
-
-There is one network on the server: staging.
+There is one network on the server, staging, and one Jenkins folder,
+**PouwZK-staging**: CI on push and PR, the nightly build of `main` that
+deploys to staging, the default load and the load test. A branch of a service
+is tried in the whole network locally with `make dev-test` (it builds your
+working copies) before its PR is merged.
 
 | Jenkins | What it does |
 | --- | --- |
 | PouwZK-staging → PoUW-ZK | the multibranch jobs of every repository (CI, nightly, staging deploy) |
 | PouwZK-staging → load | the default load of staging: a scenario again and again, or `off` |
-| PouwZK-dev → pouw-node, pouw-indexer, pouw-workload, pouw-dashboard, pouw-deploy | `BRANCH` of that repository → tests |
-| PouwZK-dev → all | a branch per repository → tests |
-| PouwZK-dev → load-test | a graded load test in a test copy (report in the artifacts) |
+| PouwZK-staging → load-test | a graded load test in a test copy (report in the artifacts) |
 
 By hand, without Jenkins: GitHub → Actions → Deploy (target `staging`) with
 the action `deploy`, `restart`, `status` or `load` (with `scenario`).

@@ -69,3 +69,22 @@ pipelineJob('PouwZK-staging/load') {
         }
     }
 }
+
+// Load test (jenkins/load-test.Jenkinsfile): a pouw-workload scenario against
+// a test copy of the network, started by hand
+pipelineJob('PouwZK-staging/load-test') {
+    displayName('load-test')
+    description('pouw-workload scenario against a test copy of the network; report in the artifacts and in Tests (suite load)')
+    definition {
+        cpsScm {
+            scm {
+                git {
+                    remote { url('https://github.com/PoUW-ZK/pouw-deploy.git') }
+                    branch('*/main')
+                }
+            }
+            scriptPath('jenkins/load-test.Jenkinsfile')
+            lightweight(true)
+        }
+    }
+}

@@ -14,8 +14,7 @@
 // Build with Parameters picks the test groups (SMOKE, BACKUP, DEVNET,
 // SERVICE_E2E), the services and the pytest tests (TESTS, a -k expression),
 // see jenkins/tests.groovy. Push, PR and the evening build run everything;
-// only such a full run of main deploys to staging. Branches of the services
-// are tried in Jenkins → PouwZK-dev (jenkins/dev.Jenkinsfile).
+// only such a full run of main deploys to staging.
 
 // The selection (jenkins/tests.groovy), set in the stage Devnet tests
 selection = null
